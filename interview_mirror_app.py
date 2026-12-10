@@ -12,6 +12,7 @@ import re
 import time
 from difflib import SequenceMatcher
 from html import escape
+from pathlib import Path
 
 import streamlit as st
 
@@ -21,7 +22,9 @@ from im.engine import Interview, InterviewEngine, question_part
 from im.llm import LLMUnavailable
 from im.personas import LENGTHS, LEVELS, PERSONAS
 
-st.set_page_config(page_title="InterviewMirror", page_icon="🪞", layout="wide")
+# Path relative to this file, so the icon also loads on Streamlit Community Cloud.
+APP_ICON = Path(__file__).resolve().parent / "im" / "assets" / "logo.png"
+st.set_page_config(page_title="InterviewMirror", page_icon=str(APP_ICON), layout="wide")
 ui.inject_css()
 
 ss = st.session_state

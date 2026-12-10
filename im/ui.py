@@ -8,7 +8,9 @@ All text that comes from the candidate or from a model is HTML-escaped.
 from __future__ import annotations
 
 import base64
+import re
 from html import escape
+from pathlib import Path
 
 import streamlit as st
 
@@ -41,7 +43,8 @@ button:focus-visible {{ outline: 2px solid var(--accent); outline-offset: 2px; }
 [data-testid="stButtonGroup"] [role="radiogroup"] > button:last-child {{ border-radius: 8px 0 0 8px !important; margin-left: 0 !important; }}
 
 /* type scale: 15 / 17 / 22 / 30 / 44 */
-.im-brand {{ font: 700 17px/1 "Frank Ruhl Libre", serif; letter-spacing: .01em; color: var(--ink); direction: ltr; text-align: right; }}
+.im-brand {{ display: flex; align-items: center; justify-content: flex-end; gap: .6rem; font: 700 17px/1 "Frank Ruhl Libre", serif; letter-spacing: .01em; color: var(--ink); direction: ltr; text-align: right; }}
+.im-logo {{ width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0; }}
 .im-brand span {{ color: var(--muted); font: 400 15px "Assistant", sans-serif; margin-inline-start: .6rem; }}
 .im-h1 {{ font: 900 clamp(30px, 5vw, 44px)/1.12 "Frank Ruhl Libre", serif; margin: 1.6rem 0 .5rem; color: var(--ink); max-width: 24ch; }}
 .im-lede {{ font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 52ch; margin: 0 0 1.8rem; }}
@@ -118,8 +121,19 @@ def tone(score10: float) -> str:
     return GOOD if score10 >= 7 else MID if score10 >= 5 else LOW
 
 
+def _logo_data_uri() -> str:
+    """The app logo as an inline SVG data URI (the provenance metadata block is dropped)."""
+    svg = (Path(__file__).resolve().parent / "assets" / "logo.svg").read_text(encoding="utf-8")
+    svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode()
+
+
+LOGO_URI = _logo_data_uri()
+
+
 def brand() -> None:
-    st.html('<div class="im-brand">InterviewMirror<span>סימולטור ראיונות עבודה בעברית</span></div>')
+    st.html(f'<div class="im-brand"><img class="im-logo" src="{LOGO_URI}" width="40" height="40" '
+            'alt="InterviewMirror logo">InterviewMirror<span>סימולטור ראיונות עבודה בעברית</span></div>')
 
 
 def h2(text: str) -> None:

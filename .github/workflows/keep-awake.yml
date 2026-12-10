@@ -7,7 +7,9 @@ name: Keep awake
 
 on:
   schedule:
-    - cron: "17 */5 * * *"   # every 5 hours (the app sleeps after 12 hours without visitors)
+    # Every 2 hours, off the hour. GitHub delays or drops scheduled runs, and the app
+    # sleeps after 12 hours without visitors, so the margin has to be wide.
+    - cron: "23 */2 * * *"
   workflow_dispatch:
 
 permissions:

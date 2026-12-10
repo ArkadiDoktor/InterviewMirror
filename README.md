@@ -1,3 +1,5 @@
+<img src="im/assets/logo.svg" width="96" alt="InterviewMirror logo">
+
 # InterviewMirror
 
 **A realistic job-interview simulator in Hebrew, running entirely on free tiers.**
@@ -112,9 +114,12 @@ means the free quota is running out). Only aggregates are shown, never answers.
 tests, a syntax check of the avatar script, and a smoke test that starts the app
 and opens it in a headless browser.
 
-**Keep awake + uptime check** (`.github/workflows/keep-awake.yml`) - every 5 hours
+**Keep awake + uptime check** (`.github/workflows/keep-awake.yml`) - every 2 hours
 a headless browser opens the app (Streamlit Community Cloud puts apps to sleep
 after 12 hours without visitors, and a plain HTTP request does not wake them).
+GitHub may delay scheduled runs by hours or skip them when its runners are busy,
+so the schedule is much shorter than 12 hours: a few missed runs still leave the
+app awake. You can also start a run by hand (Actions -> Keep awake -> Run workflow).
 A failed run means the app did not come up; GitHub emails you. Set the repository
 variable `APP_URLS` once (Settings -> Secrets and variables -> Actions -> Variables).
 GitHub pauses scheduled workflows in public repositories after 60 days without
